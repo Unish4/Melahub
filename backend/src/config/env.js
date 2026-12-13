@@ -1,5 +1,13 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
 
+const rootEnvPath = fileURLToPath(new URL("../../../.env", import.meta.url));
+const backendEnvPath = fileURLToPath(new URL("../../.env", import.meta.url));
+
+const result = dotenv.config({ path: rootEnvPath });
+if (result.error) {
+  dotenv.config({ path: backendEnvPath });
+}
 
 const REQUIRED_VARIABLES = [
   "MONGO_URI",
