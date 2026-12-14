@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MelaHub: book events and run college fests in Nepal."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MelaHub: Events and fests in Nepal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    />
+
+    <!-- Set the theme before anything is painted, so dark mode never flashes white. -->
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem("melahub-theme") || "null");
+          var preference =
+            saved && saved.state && saved.state.theme
+              ? saved.state.theme
+              : "system";
+          var systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          var useDark =
+            preference === "dark" || (preference === "system" && systemDark);
+          document.documentElement.dataset.theme = useDark ? "dark" : "light";
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
